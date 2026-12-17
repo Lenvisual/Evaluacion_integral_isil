@@ -61,10 +61,16 @@ INSERT INTO dbo.Operaciones (ClienteID, ProductoID, Cantidad) VALUES
 (1,1,2),(2,2,1),(3,3,5);
 GO
 
--- Modo de recuperación
+-- Modo de recuperacion (ajuste colaboracion)
 ALTER DATABASE [CasoPractico_PA4] SET RECOVERY FULL;
 GO
-SELECT name, recovery_model_desc FROM sys.databases WHERE name = N'CasoPractico_PA4';
+
+SELECT
+    name AS base_datos,
+    state_desc AS estado_bd,
+    recovery_model_desc AS modo_recuperacion
+FROM sys.databases
+WHERE name = N'CasoPractico_PA4';
 GO
 
 -- Backups (FULL → DIFF → LOG)
@@ -156,14 +162,12 @@ USE [CasoPractico_PA4];
 GO
 DBCC CHECKDB ([CasoPractico_PA4]) WITH NO_INFOMSGS;
 GO
-SELECT 'DESPUES_RESTAURACION' AS momento, COUNT(*) AS total_registros,
-       SUM(MontoControl) AS suma_montos
+-- Comprobacion posterior a la restauracion
+SELECT
+    COUNT(*) AS cantidad_filas,
+    ISNULL(SUM(MontoControl), 0) AS monto_total
 FROM dbo.Contingencia_Prueba_PA4;
-SELECT * FROM dbo.Contingencia_Prueba_PA4 ORDER BY IdRegistro;
-SELECT CodigoItem, MontoControl, EstadoRegistro
-FROM dbo.Contingencia_Prueba_PA4 WHERE CodigoItem IN ('ITEM-03','ITEM-04');
-GO
-SELECT name AS base_de_datos, state_desc AS estado_bd,
-       recovery_model_desc AS modo_recuperacion
-FROM sys.databases WHERE name = N'CasoPractico_PA4';
-GO
+
+SELECT IdRegistro, CodigoItem, MontoControl, EstadoRegistro
+FROM dbo.Contingencia_Prueba_PA4
+ORDER BY IdRegistro DESC;
