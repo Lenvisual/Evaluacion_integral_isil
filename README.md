@@ -214,5 +214,5 @@ La base de datos completa `CasoPractico_PA4` (tablas `Clientes`, `Productos`, `O
 
 ## 9. Video de exposición
 
-Video público de YouTube: [  ]
+Video público de YouTube: [ https://youtu.be/CLkm8MqhZMk?si=VzThBXtILDtljJhd ]
 
